@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mynest.me Interiors Studio — Luxury You Can Walk Through</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0908;
+    --void-2:#121113;
+    --gold:#d4a857;
+    --gold-soft:#e8c989;
+    --blue-deep:#1b2a4a;
+    --bone:#f2ede4;
+    --bone-dim:#bdb6a8;
+    --coral:#ff4d6d;
+    --line:rgba(242,237,228,0.12);
+    --r-pin:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--coral);color:var(--void);}
+
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold-soft); outline-offset:3px; border-radius:4px;}
+
+  /* ---------- NOISE / GRAIN OVERLAY ---------- */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:200;
+    opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 28px;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(to bottom, rgba(10,9,8,0.85), transparent);
+  }
+  .brand{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:0.02em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);}
+  .nav-cta{
+    font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+    border:1px solid var(--line);padding:9px 16px;border-radius:999px;
+    transition:border-color .3s, color .3s;
+  }
+  .nav-cta:hover{border-color:var(--gold);color:var(--gold-soft);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:140px 24px 100px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(27,42,74,0.55), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(212,168,87,0.10), transparent 60%);
+  }
+  .iris{
+    position:relative;width:min(420px, 78vw);height:min(420px, 78vw);
+    margin-bottom:38px;z-index:1;
+  }
+  .iris svg{width:100%;height:100%;display:block;}
+  .iris-ring{
+    fill:none;stroke-width:1;
+    transform-origin:210px 210px;
+  }
+  .iris-ring.r1{stroke:var(--gold); opacity:0.55; animation:spin 50s linear infinite;}
+  .iris-ring.r2{stroke:var(--bone); opacity:0.18; animation:spin 70s linear infinite reverse;}
+  .iris-ring.r3{stroke:var(--coral); opacity:0.35; animation:spin 38s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .iris-core{
+    position:absolute;inset:18%;border-radius:50%;overflow:hidden;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(232,201,137,0.5), transparent 55%),
+      radial-gradient(circle at 65% 70%, rgba(255,77,109,0.25), transparent 55%),
+      linear-gradient(145deg, #1b2a4a, #0a0908 70%);
+    box-shadow:0 0 0 1px rgba(242,237,228,0.15), inset 0 0 60px rgba(0,0,0,0.6), 0 30px 90px -20px rgba(212,168,87,0.25);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  }
+  .iris-core::after{
+    content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(transparent 0 3px, rgba(255,255,255,0.025) 3px 4px);
+  }
+  .iris-logo{
+    width:60%;max-width:168px;height:auto;display:block;
+    position:relative;z-index:2;
+    filter:drop-shadow(0 6px 22px rgba(212,168,87,0.45));
+    animation:logoFloat 6s ease-in-out infinite;
+  }
+  @keyframes logoFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  .iris-label{
+    font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--gold-soft);opacity:0.9;
+    position:relative;z-index:2;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--coral);margin-bottom:18px;z-index:1;
+  }
+  h1.headline{
+    font-family:'Fraunces',serif;font-weight:340;font-style:italic;
+    font-size:clamp(2.4rem, 6vw, 5rem);line-height:1.04;letter-spacing:-0.01em;
+    max-width:880px;z-index:1;
+  }
+  h1.headline em{font-style:normal;font-weight:600;color:var(--gold-soft);}
+  .sub{
+    margin-top:24px;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--bone-dim);
+    max-width:560px;font-weight:400;z-index:1;
+  }
+  .founder-line{
+    margin-top:30px;font-family:'Space Mono',monospace;font-size:0.78rem;
+    color:var(--bone-dim);letter-spacing:0.03em;z-index:1;
+  }
+  .founder-line strong{color:var(--bone);font-weight:700;}
+
+  .hero-ctas{display:flex;gap:14px;margin-top:42px;z-index:1;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;
+    padding:15px 28px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{background:var(--gold);color:var(--void);font-weight:700;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(212,168,87,0.5);}
+  .btn-ghost{border:1px solid var(--line);color:var(--bone);}
+  .btn-ghost:hover{border-color:var(--bone-dim);transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--bone-dim);display:flex;flex-direction:column;
+    align-items:center;gap:10px;z-index:1;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(to bottom, var(--gold), transparent);animation:pulseLine 2.2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:0.3}50%{opacity:1}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{position:relative;padding:120px 0;}
+  .section-head{margin-bottom:64px;}
+  .section-eyebrow{
+    font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--gold-soft);margin-bottom:14px;display:block;
+  }
+  .section-title{
+    font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.9rem,3.4vw,2.8rem);
+    max-width:680px;line-height:1.12;
+  }
+  .section-title em{font-style:italic;color:var(--coral);font-weight:400;}
+  .section-desc{margin-top:18px;color:var(--bone-dim);max-width:520px;font-size:1rem;line-height:1.6;}
+
+  /* ---------- FLOOR DIVIDER (signature) ---------- */
+  .floor-divider{
+    display:flex;align-items:center;gap:18px;margin:0 0 50px;
+    font-family:'Space Mono',monospace;
+  }
+  .floor-num{
+    font-size:0.78rem;color:var(--void);background:var(--gold);
+    padding:7px 14px;border-radius:999px;letter-spacing:0.05em;font-weight:700;flex-shrink:0;
+  }
+  .floor-rule{height:1px;flex:1;background:linear-gradient(to right, var(--line), transparent);}
+  .floor-tag{font-size:0.7rem;color:var(--bone-dim);letter-spacing:0.15em;text-transform:uppercase;white-space:nowrap;}
+
+  /* ---------- TOUR GRID (pins) ---------- */
+  .tour-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(290px,1fr));gap:18px;}
+  .pin-card{
+    position:relative;display:block;border:1px solid var(--line);border-radius:var(--r-pin);
+    padding:26px 24px 24px;background:linear-gradient(160deg, rgba(242,237,228,0.035), transparent);
+    transition:border-color .3s, transform .3s, background .3s;
+    overflow:hidden;
+  }
+  .pin-card::before{
+    content:'';position:absolute;top:0;left:0;width:3px;height:0%;background:var(--coral);
+    transition:height .35s ease;
+  }
+  .pin-card:hover{border-color:rgba(212,168,87,0.45);transform:translateY(-4px);background:linear-gradient(160deg, rgba(212,168,87,0.07), transparent);}
+  .pin-card:hover::before{height:100%;}
+  .pin-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px;}
+  .pin-icon{
+    font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--gold-soft);
+    border:1px solid rgba(212,168,87,0.3);border-radius:50%;width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .pin-arrow{color:var(--bone-dim);font-size:1.1rem;transition:transform .3s, color .3s;}
+  .pin-card:hover .pin-arrow{transform:translate(4px,-4px);color:var(--coral);}
+  .pin-name{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:500;line-height:1.3;margin-bottom:8px;}
+  .pin-url{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--bone-dim);word-break:break-all;letter-spacing:0.01em;}
+
+  /* ---------- DESIGN UNIVERSE ---------- */
+  .universe-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(220px,1fr));gap:16px;}
+  .uni-card{
+    border:1px solid var(--line);border-radius:18px;padding:30px 22px;display:block;
+    transition:border-color .3s, transform .3s;position:relative;
+  }
+  .uni-card:hover{transform:translateY(-3px);border-color:var(--gold);}
+  .uni-emoji{font-size:1.6rem;display:block;margin-bottom:16px;}
+  .uni-title{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:6px;}
+  .uni-desc{font-size:0.85rem;color:var(--bone-dim);line-height:1.5;}
+
+  /* ---------- PROMISE ---------- */
+  .promise{
+    background:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(27,42,74,0.4), transparent 70%);
+  }
+  .promise-inner{
+    border:1px solid var(--line);border-radius:28px;padding:clamp(40px,7vw,90px) clamp(24px,6vw,70px);
+    text-align:center;background:linear-gradient(180deg, rgba(212,168,87,0.04), transparent);
+  }
+  .promise-mark{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.3;max-width:760px;margin:0 auto 28px;}
+  .promise-mark em{color:var(--gold-soft);font-style:normal;font-weight:600;}
+  .promise-list{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-family:'Space Mono',monospace;font-size:0.74rem;letter-spacing:0.05em;color:var(--bone-dim);}
+  .promise-list span{display:flex;align-items:center;gap:8px;}
+  .promise-list .x{color:var(--coral);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    position:relative;padding:110px 0 50px;border-top:1px solid var(--line);
+    background:linear-gradient(180deg, transparent, rgba(212,168,87,0.04));
+  }
+  .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;}
+  @media (max-width:780px){.contact-grid{grid-template-columns:1fr;gap:48px;}}
+  .contact-headline{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.12;
+  }
+  .contact-headline em{font-style:normal;font-weight:600;color:var(--coral);}
+  .contact-meta{margin-top:32px;display:flex;flex-direction:column;gap:14px;font-size:0.95rem;color:var(--bone-dim);}
+  .contact-meta a:hover{color:var(--gold-soft);}
+  .contact-meta .lbl{font-family:'Space Mono',monospace;font-size:0.66rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-soft);display:block;margin-bottom:4px;}
+
+  .studio-card{border:1px solid var(--line);border-radius:20px;padding:32px;align-self:start;}
+  .studio-card .studio-name{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:4px;}
+  .studio-card .studio-loc{font-size:0.85rem;color:var(--bone-dim);margin-bottom:22px;}
+  .studio-divider{height:1px;background:var(--line);margin:22px 0;}
+
+  .bottom-bar{
+    margin-top:90px;display:flex;justify-content:space-between;align-items:center;
+    font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--bone-dim);letter-spacing:0.04em;
+    flex-wrap:wrap;gap:14px;
+  }
+
+  @media (max-width:600px){
+    .hero{padding-top:120px;}
+    section{padding:80px 0;}
+    .floor-divider{flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="brand"><span class="dot"></span>MYNEST.ME</div>
+  <a href="#contact" class="nav-cta">Book a Tour</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="iris">
+    <svg viewBox="0 0 420 420">
+      <circle class="iris-ring r1" cx="210" cy="210" r="206"></circle>
+      <circle class="iris-ring r2" cx="210" cy="210" r="186"></circle>
+      <circle class="iris-ring r3" cx="210" cy="210" r="196"></circle>
+    </svg>
+    <div class="iris-core">
+      <img class="iris-logo" src="static/mynest_logo.png" alt="Mynest.me">
+      <span class="iris-label">360° / live</span>
+    </div>
+  </div>
+
+  <span class="eyebrow">Mynest.me Interiors Studio</span>
+  <h1 class="headline">Where luxury meets logic,<br>and <em>spaces tell stories.</em></h1>
+  <p class="sub">Step inside your dream home before a single brick is laid — India's most immersive 360° virtual walkthroughs, right on your phone.</p>
+  <p class="founder-line">Founder <strong>Jay Solanki</strong> — Mynest.me (Ahmedabad) &amp; Solis Interiors Pvt. Ltd. (Bangalore)</p>
+
+  <div class="hero-ctas">
+    <a href="#tours" class="btn btn-primary">Take a Private Tour →</a>
+    <a href="#universe" class="btn btn-ghost">Explore Design Work</a>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll to enter</span><span class="line"></span></div>
+</header>
+
+<!-- ============ TOURS ============ -->
+<section id="tours">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Choose your tour experience</span>
+      <h2 class="section-title">No imagination required —<br><em>just pure, immersive reality.</em></h2>
+      <p class="section-desc">Every tour below is a real, completed project. Tap in, look around, and walk every room before you decide.</p>
+    </div>
+
+    <!-- FLOOR 1 -->
+    <div class="floor-divider">
+      <span class="floor-num">FLOOR 01</span>
+      <span class="floor-rule"></span>
+      <span class="floor-tag">Cozy &amp; Clever — 2 BHK Smart Compact Luxury</span>
+    </div>
+    <div class="tour-grid" style="margin-bottom:96px;">
+      <a class="pin-card" href="https://mynest.me/mrs-rupa/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mrs. Rupa's Residence</div>
+        <div class="pin-url">mynest.me/mrs-rupa</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-akash-bhai/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Akash's Modern Space</div>
+        <div class="pin-url">mynest.me/mr-akash-bhai</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/michelle-mam/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Michelle's Elegant Home</div>
+        <div class="pin-url">mynest.me/michelle-mam</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-ajit/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Ajit's Sanctuary</div>
+        <div class="pin-url">mynest.me/mr-ajit</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-dilip-bhai-3-copy/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Dilip's Vibrant Apartment</div>
+        <div class="pin-url">mynest.me/mr-dilip-bhai-3-copy</div>
+      </a>
+    </div>
+
+    <!-- FLOOR 2 -->
+    <div class="floor-divider">
+      <span class="floor-num">FLOOR 02</span>
+      <span class="floor-rule"></span>
+      <span class="floor-tag">Spacious &amp; Stylish — 3 BHK Elevated Family Living</span>
+    </div>
+    <div class="tour-grid" style="margin-bottom:96px;">
+      <a class="pin-card" href="https://mynest.me/mr-nilay/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Nilay's Contemporary Haven</div>
+        <div class="pin-url">mynest.me/mr-nilay</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-koonj-final/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Koonj's Custom Home</div>
+        <div class="pin-url">mynest.me/mr-koonj-final</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-rahul-bhai/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Rahul's Family Nest</div>
+        <div class="pin-url">mynest.me/mr-rahul-bhai</div>
+      </a>
+      <a class="pin-card" href="https://360.mynest.me/p/jigisha" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Jigisha's Sleek Design</div>
+        <div class="pin-url">360.mynest.me/p/jigisha</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-harsh-2-copy/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Harsh's Sophisticated Layout</div>
+        <div class="pin-url">mynest.me/mr-harsh-2-copy</div>
+      </a>
+    </div>
+
+    <!-- FLOOR 3 / PENTHOUSE -->
+    <div class="floor-divider">
+      <span class="floor-num">PENTHOUSE</span>
+      <span class="floor-rule"></span>
+      <span class="floor-tag">Grand &amp; Luxurious — 4 BHK &amp; Premium Signature Estates</span>
+    </div>
+    <div class="tour-grid">
+      <a class="pin-card" href="https://mynest.me/mr-krish-bedrooms-2/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Krish — The Bedrooms</div>
+        <div class="pin-url">mynest.me/mr-krish-bedrooms-2</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-krish-living-2/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Krish — The Living Lounge</div>
+        <div class="pin-url">mynest.me/mr-krish-living-2</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/4bhk-bedrooms/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Ultimate 4BHK Private Tour</div>
+        <div class="pin-url">mynest.me/4bhk-bedrooms</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/4bhk-3/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Premium Estate Preview</div>
+        <div class="pin-url">mynest.me/4bhk-3</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-pankaj-gandhi/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Pankaj Gandhi's Luxury Villa</div>
+        <div class="pin-url">mynest.me/mr-pankaj-gandhi</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-mayur/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Mayur's Bespoke Residence</div>
+        <div class="pin-url">mynest.me/mr-mayur</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/mr-rajeev-bhai-5/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Rajeev's High-End Space</div>
+        <div class="pin-url">mynest.me/mr-rajeev-bhai-5</div>
+      </a>
+      <a class="pin-card" href="https://mynest.me/prakash-bhai-2/" target="_blank" rel="noopener">
+        <div class="pin-top"><span class="pin-icon">📍</span><span class="pin-arrow">↗</span></div>
+        <div class="pin-name">Mr. Prakash's Grand Layout</div>
+        <div class="pin-url">mynest.me/prakash-bhai-2</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN UNIVERSE ============ -->
+<section id="universe">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">Explore our design universe</span>
+      <h2 class="section-title">Beyond the tour — <em>the full archive.</em></h2>
+      <p class="section-desc">Site progress, 3D concept renders, daily inspiration, and a catalog you can shop from your phone.</p>
+    </div>
+    <div class="universe-grid">
+      <a class="uni-card" href="https://mynestme.pixieset.com/projectpictures/" target="_blank" rel="noopener">
+        <span class="uni-emoji">📸</span>
+        <div class="uni-title">Stunning Reality</div>
+        <div class="uni-desc">Actual site progress and finished projects.</div>
+      </a>
+      <a class="uni-card" href="https://mynestme.pixieset.com/designwork3d/" target="_blank" rel="noopener">
+        <span class="uni-emoji">📐</span>
+        <div class="uni-title">The Masterplans</div>
+        <div class="uni-desc">Conceptual 3D design renders.</div>
+      </a>
+      <a class="uni-card" href="https://www.instagram.com/mynest.me" target="_blank" rel="noopener">
+        <span class="uni-emoji">📱</span>
+        <div class="uni-title">Daily Aesthetics</div>
+        <div class="uni-desc">Join our design community on Instagram.</div>
+      </a>
+      <a class="uni-card" href="https://wa.me/c/917665588577" target="_blank" rel="noopener">
+        <span class="uni-emoji">🛍️</span>
+        <div class="uni-title">Bespoke Catalog</div>
+        <div class="uni-desc">Browse curated pieces, chat on WhatsApp.</div>
+      </a>
+      <a class="uni-card" href="https://pin.it/1PNCOVcYG" target="_blank" rel="noopener">
+        <span class="uni-emoji">📌</span>
+        <div class="uni-title">Our Moodboard</div>
+        <div class="uni-desc">Pin your favorite architectural inspirations.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMISE ============ -->
+<section class="promise">
+  <div class="wrap">
+    <div class="promise-inner">
+      <span class="section-eyebrow" style="justify-content:center;display:flex;">The Mynest Promise — Raw &amp; Real</span>
+      <p class="promise-mark">What you see is exactly what our clients got. <em>No staged photoshoots. No heavy filters. No editing tricks.</em> Every image and tour is a real, completed project — handed over with perfection.</p>
+      <p class="section-desc" style="margin:0 auto;text-align:center;">We don't believe in over-promising; we believe in jaw-dropping reality. Our reputation is built entirely on honesty, precision, and word-of-mouth.</p>
+      <div class="promise-list">
+        <span><span class="x">✕</span> Staged photoshoots</span>
+        <span><span class="x">✕</span> Heavy filters</span>
+        <span><span class="x">✕</span> Editing tricks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-headline">Ready to co-create<br><em>your masterpiece?</em></h2>
+        <p class="section-desc">Let's chat over coffee at our studio, or jump on a call. No imagination required — we'll show you the room before it exists.</p>
+        <div class="contact-meta">
+          <div>
+            <span class="lbl">Visit the Studio</span>
+            B-707, Infinity Towers, Corporate Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015
+          </div>
+          <div>
+            <span class="lbl">Direct Line</span>
+            <a href="tel:+917665588577">+91 76655 88577</a>
+          </div>
+          <div>
+            <span class="lbl">Email</span>
+            <a href="mailto:Me.mynest@gmail.com">Me.mynest@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-card">
+        <div class="studio-name">Mynest.me Interiors Studio</div>
+        <div class="studio-loc">Ahmedabad, Gujarat</div>
+        <div class="studio-divider"></div>
+        <div class="studio-name">Solis Interiors Pvt. Ltd.</div>
+        <div class="studio-loc">Bangalore, Karnataka</div>
+        <div class="studio-divider"></div>
+        <p style="font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--gold-soft);line-height:1.4;">
+          Luxury you can walk through, before you live in it.
+        </p>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <span>© 2026 Mynest.me Interiors Studio</span>
+      <span>Founder — Jay Solanki</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
